@@ -18,7 +18,7 @@ The tension is the same in every round: careful aim beats spraying, and a bad bu
 | Rule | Value | Why |
 | --- | --- | --- |
 | Team size | 3v3 | Fits the 60 x 42 m map, and a test needs only six people. 1v1 and 2v2 work for early tests |
-| Win the match | First to 7 rounds | |
+| Win the match | First to 7 rounds | A clear target, about 15 minutes away |
 | Regular rounds | 12 at most, in two halves of 6 | Whoever leads after round 12 wins, even with fewer than 7 |
 | Halftime | Swap spawns; cash, guns, vests and loss streaks reset | Both teams get a fresh start and a second pistol round |
 | Tied after round 12 | Overtime: two rounds, one from each spawn | Leading after the two rounds wins |
@@ -26,7 +26,7 @@ The tension is the same in every round: careful aim beats spraying, and a bad bu
 | Overtime cash | Everyone has 400 each round; nothing carries over | A full buy every round |
 | Respawns | None during a round | Every life matters |
 | Friendly fire | On, at half damage | Rewards care without ruining tests |
-| Empty team | Forfeits after 60 seconds with nobody connected | |
+| Empty team | Forfeits after 60 seconds with nobody connected | Nobody is left waiting |
 
 ## Round flow
 
@@ -126,7 +126,7 @@ A winner who survives with one kill a round goes 100, 320, 320, 590. They have a
 
 Each gun has one job, and each has a weakness the others can use. Health is 100. Every gun does 0.8x damage to legs.
 
-| | KP-1 pistol | KS-1 SMG | KR-1 rifle |
+| Stat | KP-1 pistol | KS-1 SMG | KR-1 rifle |
 | --- | --- | --- | --- |
 | **Job** | Save rounds and finishing kills | Close range and moving fights | Aimed shots at any range |
 | **Weakness** | Slow to kill, small magazine | Fades fast past 12 m | Poor on the move, costs the most |
@@ -147,7 +147,7 @@ Each gun has one job, and each has a weakness the others can use. Health is 100.
 | Vertical recoil per shot | 0.5 degrees | 0.25 degrees | 0.4 degrees, shots 1 to 6 |
 | Run speed | 600 uu/s | 580 uu/s | 550 uu/s |
 
-Damage drops evenly between the two distances. Crouching cuts spread by 25%, and walking (300 uu/s) and crouching (200 uu/s) are the same speed for all three.
+One Unreal unit (uu) is 1 cm. Damage drops evenly between the two distances. Crouching cuts spread by 25%, and walking (300 uu/s) and crouching (200 uu/s) are the same speed for all three.
 
 ### Shots to kill
 
