@@ -1,0 +1,24 @@
+stat,value,unit,notes
+health,100,hp,no armor in month one
+body_damage,30,hp,4 body shots to kill
+head_multiplier,3.5,x,105 damage: 1 headshot kills
+leg_multiplier,0.8,x,24 damage
+full_damage_range,2500,uu,25 m
+long_range_damage_percent,80,percent,past 5000 uu: 5 body shots; headshot 84
+fire_rate,600,rpm,0.10 s between shots
+magazine,25,rounds,
+reserve_ammo,75,rounds,
+reload_tactical,2.3,s,rounds left in mag
+reload_empty,2.6,s,
+equip_time,0.75,s,
+first_shot_spread,0,degrees,standing still
+spread_per_shot,0.3,degrees,
+max_spread,3.0,degrees,
+spread_recovery,0.35,s,time to return to perfect accuracy
+moving_spread,2.5,degrees,
+crouch_spread_reduction,25,percent,
+vertical_recoil_per_shot,0.4,degrees,shots 1 to 6
+horizontal_recoil_max,0.3,degrees,after shot 6
+run_speed,550,uu/s,
+walk_speed,300,uu/s,
+crouch_speed,200,uu/s,

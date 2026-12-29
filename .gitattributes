@@ -34,3 +34,7 @@
 *.cpp        text
 *.h          text
 *.cs         text
+
+# Small docs in docs/ are stored as plain Git files, not LFS
+docs/** !filter !diff !merge
+docs/*.pdf binary
