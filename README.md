@@ -9,6 +9,7 @@ A tactical, round-based first-person shooter by Kojiko Network, built in Unreal 
 | `.gitignore` | Keeps Unreal's generated folders (Binaries, Intermediate, Saved, DerivedDataCache) out of Git |
 | `.gitattributes` | Stores Unreal assets (`.uasset`, `.umap`) and art and audio files with Git LFS |
 | `docs/month-one-plan.pdf` | The week-by-week plan, with hosting and anti-cheat picks |
+| `docs/game-design.md` | Round rules, win conditions, the buy economy and the first three guns, with `objective-layout.svg` |
 | `docs/gun-stats.md` | Starting numbers for the first rifle, plus `gun-stats.csv` |
 | `docs/map-layout.md` | The three-lane blockout map, with `map-layout.svg` |
 | `docs/learning-links.md` | Epic docs and courses for each week of month one |
