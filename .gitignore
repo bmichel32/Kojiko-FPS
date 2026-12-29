@@ -1,0 +1,58 @@
+# Unreal Engine project .gitignore for Kojiko FPS
+# Keeps generated and local-only files out of the repo.
+
+# Unreal generated folders
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+.vscode/
+.idea/
+
+# Plugin generated folders (any depth)
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+
+# IDE and project files Unreal can regenerate
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+
+# Compiled files
+*.slo
+*.lo
+*.o
+*.obj
+*.gch
+*.pch
+*.so
+*.dylib
+*.dll
+*.lib
+*.a
+*.exe
+*.app
+*.ipa
+*.pdb
+*.ilk
+*.exp
+
+# Packaged builds and cooked content
+Packaged/
+Releases/
+Cooked/
+*.pak
+
+# Local editor and OS clutter
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
