@@ -42,7 +42,7 @@ The tension is the same in every round: careful aim beats spraying, and a bad bu
 ![Where the Cell and the two sockets go on the map](objective-layout.svg)
 
 - **The Cell** starts in the center of the mid courtyard. Either team can take it, so there are no fixed attackers and defenders. That suits a mirrored map.
-- **The north socket** is on the back wall of the north room, behind the low wall. Holding it means long rifle fights.
+- **The north socket** is on the back wall of the north room, behind the middle wall. Holding it means long rifle fights.
 - **The south socket** is on the outer wall of the south lane, between the pillars. Holding it means close fights.
 - **Plugging in** takes 3 s of holding the use key next to a socket. The Cell is then stuck there for the round.
 - **Pulling it out** takes 6 s, and only the other team can do it.
@@ -50,15 +50,16 @@ The tension is the same in every round: careful aim beats spraying, and a bad bu
 - The carrier can shoot and run normally. If the carrier dies, the Cell drops where they fell, and either team can pick it up.
 - Both teams hear the Cell unlock and hear it get plugged in. Pulling makes a sound that carries 20 m.
 
-At the KR-1's run speed of 550 uu/s, a straight run looks like this:
+At the KR-1's run speed of 550 uu/s, the shortest runs around the cover look like this:
 
 | Route | Distance | Time |
 | --- | --- | --- |
-| Spawn exit to the Cell | 2,000 uu | 3.6 s |
-| Cell to either socket | about 1,700 uu | 3.1 s |
-| One socket to the other, through mid | about 3,400 uu | 6.3 s |
+| Spawn exit to the Cell | 2,350 uu | 4.3 s |
+| Cell to the south socket | 1,700 uu | 3.1 s |
+| Cell to the north socket | 1,950 uu | 3.5 s |
+| One socket to the other, through mid | 3,650 uu | 6.7 s |
 
-So a team at the wrong socket needs about 12 s to run over and pull the Cell. That leaves about 13 s of the charge to win the fight.
+So a team at the wrong socket needs about 13 s to run over and pull the Cell. That leaves about 12 s of the charge to win the fight.
 
 ## How a round is won
 
@@ -163,7 +164,7 @@ The time is from the first shot to the last, if every shot hits.
 | KR-1, far | 5 (0.40 s) | 5 (0.40 s) | 2 |
 
 - **The vest** covers the body only, not the head or legs. It costs the KP-1 and KS-1 one extra shot, and it doesn't slow the KR-1 down. That is a big part of what the rifle's price buys.
-- **The KR-1 one-shot headshot** works out to about 31 m. The north lane is 52 m long, so the far end needs two.
+- **The KR-1 one-shot headshot** works out to about 31 m. The longest view in the north lane is about 32 m, so only the very longest shots need two.
 - **Without a vest,** the KS-1 is almost as fast as the KR-1 up close, so a budget team can win the south lane.
 
 ## Building it in Lyra
