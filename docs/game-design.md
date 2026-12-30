@@ -197,6 +197,7 @@ Grenades, character abilities, a sniper rifle, more maps and ranked play all wai
 
 ## Choices to confirm
 
-- [ ] **3v3 or 5v5?** This doc uses 3v3 because of the map size. 5v5 would need a larger map, and the kill rewards may need to come down.
+**Settled:** matches are 3v3, confirmed December 29, 2026.
+
 - [ ] **Is the neutral Cell right,** or do you want set attackers and defenders? That would need a map that isn't mirrored.
 - [ ] **What is the Cell called in your world?**
