@@ -1,6 +1,6 @@
 # Kojiko FPS: month-two plan
 
-Weeks 5 to 8 take the game from a listen server to a dedicated server on Edgegap, then add Easy Anti-Cheat before anyone you don't know plays. Month two should cost $0 if you stay on Edgegap's free tier. Easy Anti-Cheat is the riskiest part because it needs C++, so it comes second and can move to month three.
+Weeks 5 to 8 take the game from a listen server to a dedicated server on Edgegap, then add real rounds: buy time, a live round, a winner and a score. The game stays 3v3. Easy Anti-Cheat follows in month three, before anyone you don't know plays. Month two should cost $0 if you stay on Edgegap's free tier.
 
 Checked against Edgegap's and Epic's own docs on December 28 and 29, 2026. Plan on 10 to 15 hours a week, and keep 2 or 3 of them for fixing whatever felt worst in the week 4 playtest.
 
@@ -10,7 +10,7 @@ Checked against Edgegap's and Epic's own docs on December 28 and 29, 2026. Plan 
 - [ ] Make the Kojiko-FPS repo private before Lyra's files or any keys go in. It's public today, and it isn't confirmed that Epic's license allows posting Lyra publicly.
 - [ ] Check your engine version. Edgegap's Lyra sample is built for Unreal 5.8 and tested on 5.8.4. On another version, the engine image has to match yours, and you'd be adapting the sample.
 - [ ] Free up about 200 GB on an SSD. Epic's engine image alone is about 80 GB; the rest is an estimate for your project and builds.
-- [ ] Install Visual Studio with Unreal's C++ tools. Weeks 6 to 8 add C++ plugins.
+- [ ] Install Visual Studio with Unreal's C++ tools. Week 6 adds a C++ plugin, and month three needs more C++.
 
 ## Week 5: a dedicated server on your own PC
 
@@ -40,7 +40,36 @@ Skip the matchmaker this month. The free one runs for only 3 hours, and friends 
 
 **Done when:** friends in different homes finish a round on an Edgegap server, and the server stops by itself afterward.
 
-## Week 7: Easy Anti-Cheat, first in Epic's sample, then in yours
+## Week 7: the round clock
+
+This is pieces 1 to 3 of the round system build plan, all in Blueprints. That plan has the full steps; this is the checklist. Test each piece with two players before you start the next.
+
+- [ ] **Piece 1, your own mode:** copy your week 3 experience as `B_Kojiko_Rounds`, take out auto-respawn, and add your round manager.
+- [ ] **Piece 2, the clock:** the server runs Buy for 20 seconds, Live for 90 and Round End for 5. Barriers hold players in spawn during Buy.
+- [ ] **Piece 3, a fresh start:** every round, everyone gets a new character at full health on their own side, survivors included.
+
+**Done when:** ten rounds run in a row, nobody comes back mid-round, and everyone starts each round on their own side at full health.
+
+## Week 8: a winner, a score and a 3v3 playtest
+
+- [ ] **Piece 4, who won:** the server ends the round when a team is wiped out or time runs out, then counts round wins. Play to 2 wins while you test and 7 for real games.
+- [ ] **Piece 5, the screen:** show the clock, the score, players alive and who won. Every player's screen has to match.
+- [ ] Rebuild the server image with the new mode and put it on Edgegap. The free tier keeps 2 versions, so delete the oldest first.
+- [ ] Play 3v3 with friends on that server. Keep each session under 60 minutes, the free tier's limit.
+- [ ] Write down the three worst problems and your real hosting numbers, then start month three.
+
+**Done when:** six friends finish a 3v3 match to 7 on an Edgegap server, and every screen shows the same score.
+
+## Month three: the Cell, then Easy Anti-Cheat
+
+Do these in order. Tests with friends don't need anti-cheat, but it has to be on before anyone you don't know plays.
+
+### First: pieces 6 and 7 of the round system
+
+- [ ] **Piece 6, spawn and damage rules:** keep late joiners out until the next round, and set friendly fire to half damage. This is the first piece that needs C++.
+- [ ] **Piece 7, the Cell:** pick it up, plug it in and pull it out, with the server checking every step.
+
+### Easy Anti-Cheat, part 1: Epic's sample, then your game
 
 Learn it in Epic's small sample project first, so you're not debugging Lyra and anti-cheat at the same time.
 
@@ -58,21 +87,22 @@ Keep a normal build without anti-cheat for daily work. It doesn't run in the edi
 
 **Done when:** your game, started through `start_protected_game.exe`, shows as fully authenticated in the server log.
 
-## Week 8: turn protection on and playtest
+### Easy Anti-Cheat, part 2: turn protection on and playtest
 
 - [ ] Run the sample's `ProtectEOSPackage` step after every new build. Anti-cheat checks game files against a signed list, so an old list blocks players.
 - [ ] Give testers a small installer that runs `EasyAntiCheat_EOS_Setup.exe install <your product ID>`. It needs admin rights once.
 - [ ] Set the portal to Enable All, then test both ways: a game started normally must be refused, and one started through the launcher must get in.
 - [ ] Try to cheat your own server. Change ammo, speed and fire rate on a client and confirm the server ignores it.
-- [ ] Put the protected build on Edgegap and play with four to six invited testers. Keep each session under 60 minutes, the free tier's limit.
-- [ ] Write down the three worst problems and your real hosting numbers, then plan month three.
+- [ ] Put the protected build on Edgegap and play 3v3 with invited testers. Keep each session under 60 minutes, the free tier's limit.
+- [ ] Write down the three worst problems and your real hosting numbers, then plan month four.
 
 **Done when:** invited testers finish a round on an Edgegap server with anti-cheat on, and an unprotected copy can't join.
 
 ## If you fall behind
 
-- **Week 5 or 6 runs long:** move Easy Anti-Cheat to month three. Tests with friends don't need it.
-- **Week 7 runs long:** hold the week 8 playtest anyway, with friends only and anti-cheat off.
+- **Week 5 or 6 runs long:** build the rounds anyway and test them on a listen server. Edgegap can wait.
+- **Week 7 runs long:** finish pieces 3 and 4 before piece 5. A plain score on the screen is enough for a playtest.
+- **Month three runs long:** keep playing with friends only until Easy Anti-Cheat is on.
 - **Never skip:** the server deciding hits, ammo and movement. Epic's docs say anti-cheat has to sit on top of that.
 
 ## What it costs
@@ -84,7 +114,7 @@ Keep a normal build without anti-cheat for daily work. It doesn't run in the edi
 | Epic Online Services and Easy Anti-Cheat | $0 | $0; extra detection and support are paid, by quote |
 | Docker Desktop | $0 | $0 under 250 employees and $10 million in yearly revenue |
 
-After the free tier, 16 hours of 10-player tests would cost about $5: $1.66 for the server and $2.88 for traffic. That assumes 50 KB a second per player, so replace it with what you measure in week 6.
+After the free tier, 16 hours of 3v3 tests would cost about $3.40: $1.66 for the server and $1.73 for traffic. That assumes 50 KB a second per player, so replace it with what you measure in week 6.
 
 ## Keys that never go in the repo
 
@@ -94,9 +124,10 @@ After the free tier, 16 hours of 10-player tests would cost about $5: $1.66 for 
 
 ## What isn't proven yet
 
-- Nobody documents Edgegap's Lyra sample and Epic's anti-cheat sample working together. Each works alone, so joining them is your real week 7 work.
-- Epic's anti-cheat sample gives only Windows build steps, and Edgegap servers run Linux. Test that early in week 7.
-- Free Easy Anti-Cheat blocks common cheating methods, but Epic doesn't guarantee it will detect specific cheats. To get detections at all, the game also needs player reports, which is a month-three job.
+- The round pieces come from Lyra's documentation and code, and nobody has run them in Unreal yet. Commit before each piece.
+- Nobody documents Edgegap's Lyra sample and Epic's anti-cheat sample working together. Each works alone, so joining them is the real anti-cheat work.
+- Epic's anti-cheat sample gives only Windows build steps, and Edgegap servers run Linux. Test that first when you start anti-cheat.
+- Free Easy Anti-Cheat blocks common cheating methods, but Epic doesn't guarantee it will detect specific cheats. To get detections at all, the game also needs player reports, which comes after this plan.
 - Edgegap's pricing page says the free tier has 1 app, and its docs say 2. This plan needs only 1.
 
 ## Sources
