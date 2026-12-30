@@ -1,45 +1,116 @@
 # Month-one map: three-lane blockout
 
-A small, mirrored map for week 3. Build it from plain boxes first (Unreal's modeling tools or simple cube meshes) and only add art once rounds feel good.
+A small, mirrored map for week 3, sized for 3v3. Build it from plain boxes first (Unreal's modeling tools or simple cube meshes) and only add art once rounds feel good.
 
 ![Top-down map layout](map-layout.svg)
 
 Units: Unreal units (1 uu = 1 cm). The whole map fits in 6,000 x 4,200 uu (60 x 42 m). Team A and Team B halves are exact mirror images, so neither side has an advantage.
+
+**Version 2, December 29, 2026.** The first version let players shoot from one spawn to the other through mid, and see the full length of both outer lanes. This version adds cover to stop that. The lanes, rooms and spawns haven't moved.
 
 ## Areas and sizes
 
 | Area | Size (uu) | Purpose |
 | --- | --- | --- |
 | Spawns | 800 x 1,400 each | Safe start; exits to all three lanes |
-| North lane | 500 wide, 5,200 long | Long sightlines for rifle duels |
-| North room | 1,000 x 700 | Midpoint of the north lane, with one low wall for cover |
+| North lane | 500 wide, 5,200 long | Rifle duels up to 32 m, through a 300-wide gate on each side |
+| North room | 1,000 x 700 | Midpoint of the north lane, with one full-cover wall in the middle |
 | Mid lane | 500 wide, 1,400 long each side | Fastest path to the center, one low crate each side |
-| Mid courtyard | 1,200 x 1,300 | Main fight; four full-cover blocks |
+| Mid courtyard | 1,200 x 1,300 | Main fight; a full-cover screen on each side of the center |
 | Connectors | 300 wide | Let players rotate between north, mid and south through the courtyard |
-| South lane | 600 wide, 5,200 long | Close-range fights around two pillars |
+| South lane | 600 wide, 5,200 long | Close-range fights around two staggered pillars on each side |
 
 ## Heights
 
-| Piece | Height (uu) |
-| --- | --- |
-| Outer and lane walls | 400 (players can't jump over) |
-| Full cover | 200 (hides a standing player) |
-| Low cover | 100 (hides a crouching player) |
+| Piece | Height (uu) | Why |
+| --- | --- | --- |
+| Outer and lane walls, north gates | 400 | Players can't jump over |
+| Full cover | 200 | Hides a standing player (180 in Lyra) |
+| Low cover | 140 | Hides a crouching player (130 in Lyra). A standing player's eyes are at 170, so they can shoot over it |
+
+## Exact positions
+
+The center of the map is X 0, Y 0. Team A is on the minus X side, north is minus Y, and the floor's top is at Z 0. Scale is for Unreal's basic cube, which is 100 uu on each side. For Team B's copy, change only X to the value in the last column.
+
+### Floor and walls
+
+The floor is at 0, 0, -10 with scale 60, 42, 0.2. Every wall below has Z 200 and scale Z 4.
+
+| Piece | X | Y | Scale X | Scale Y | Team B copy |
+| --- | --- | --- | --- | --- | --- |
+| Wall_North | 0 | -1950 | 60 | 3 | none |
+| Wall_South | 0 | 1950 | 60 | 3 | none |
+| Wall_NorthLip | -1750 | -1750 | 25 | 1 | X 1750 |
+| Wall_WestTop | -2800 | -1200 | 4 | 10 | X 2800 |
+| Wall_WestMid | -2900 | 0 | 2 | 14 | X 2900 |
+| Wall_WestBottom | -2800 | 1250 | 4 | 11 | X 2800 |
+| Fill_North1 | -1350 | -950 | 17 | 5 | X 1350 |
+| Fill_North2 | -1300 | -475 | 14 | 4.5 | X 1300 |
+| Fill_North3 | -375 | -875 | 4.5 | 4.5 | X 375 |
+| Fill_South1 | -1400 | 950 | 16 | 5 | X 1400 |
+| Fill_South2 | -1300 | 475 | 14 | 4.5 | X 1300 |
+| Fill_South3 | -375 | 925 | 4.5 | 5.5 | X 375 |
+
+### Cover
+
+| Piece | X | Y | Z | Scale X | Scale Y | Scale Z | Team B copy |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Mid_BlockNorth | -280 | -280 | 100 | 2 | 2 | 2 | X 280 |
+| Mid_BlockSouth | -280 | 280 | 100 | 2 | 2 | 2 | X 280 |
+| Mid_Screen | -280 | 0 | 100 | 2 | 3.6 | 2 | X 280 |
+| Mid_Crate | -1500 | 0 | 70 | 2 | 2 | 1.4 | X 1500 |
+| North_GateTop | -1450 | -1650 | 200 | 1 | 1 | 4 | X 1450 |
+| North_GateBottom | -1450 | -1250 | 200 | 1 | 1 | 4 | X 1450 |
+| North_Wall | 0 | -1450 | 100 | 4 | 3.4 | 2 | none |
+| South_Pillar | -1200 | 1375 | 100 | 2 | 3.5 | 2 | X 1200 |
+| South_Pillar2 | -600 | 1625 | 100 | 2 | 3.5 | 2 | X 600 |
+
+That makes 40 boxes in all.
+
+### Player starts
+
+Four Lyra Player Starts for each team, at Z 100. Team A faces yaw 0 and Team B faces yaw 180.
+
+| Start | X | Y | Team B copy |
+| --- | --- | --- | --- |
+| 1 | -2700 | -400 | X 2700 |
+| 2 | -2700 | -130 | X 2700 |
+| 3 | -2700 | 130 | X 2700 |
+| 4 | -2700 | 400 | X 2700 |
 
 ## Timing targets
 
-At the rifle run speed of 550 uu/s from the gun sheet:
+At the rifle run speed of 550 uu/s from the gun sheet, along the shortest path around the cover:
 
-- Spawn exit to the mid courtyard: about 1,400 uu, roughly 2.5 seconds.
-- Spawn to the north room: about 2,700 uu, roughly 5 seconds.
-- Both teams reach every area at the same time, because the map is mirrored.
+| From the nearest spawn door to | Distance | Time |
+| --- | --- | --- |
+| North gate | 1,350 uu | 2.5 s |
+| Courtyard entrance | 1,400 uu | 2.6 s |
+| First south pillar | 1,550 uu | 2.8 s |
+| North room | 2,300 uu | 4.2 s |
+| Center of the courtyard | 2,350 uu | 4.3 s |
+
+If both teams run straight at each other, the earliest they can see each other is:
+
+| Lane | Time | Distance apart |
+| --- | --- | --- |
+| North | 2.8 s | 32 m |
+| Mid | 3.0 s | 11 m |
+| South | 3.5 s | 20 m |
+
+Both teams reach every area at the same time, because the map is mirrored. These numbers come from a scale model of the layout. Nobody has measured them in Unreal yet.
 
 If first contact happens before players are ready, stretch the mid lane. If rounds feel empty, shrink the outer lanes.
 
+Two limits to keep when you move cover:
+
+- Don't open the north gates past 340 uu. The wall behind them is 340 deep, so a wider gate brings the full-length shot back.
+- Keep the two south pillars on each side overlapping by at least 100 uu.
+
 ## Building it in Lyra (week 3)
 
-1. Make a new level and add a Player Start for each team in the spawns.
-2. Block out the floor and walls with boxes at the sizes above. Keep the grid snap at 50 or 100 uu so sizes stay exact.
+1. Make a new level and add the Lyra Player Starts above. Lyra needs its own kind, not Unreal's normal Player Start.
+2. Place the floor and walls with the positions above. Keep the grid snap at 50 uu for anything you drag.
 3. Add the cover blocks.
 4. Create a new Lyra experience that loads this map with only your KR-1 rifle.
 5. Play it with two players and the network emulation turned on, then adjust.
