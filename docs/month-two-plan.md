@@ -127,7 +127,7 @@ After the free tier, 16 hours of 3v3 tests would cost about $3.40: $1.66 for the
 - The round pieces come from Lyra's documentation and code, and nobody has run them in Unreal yet. Commit before each piece.
 - Nobody documents Edgegap's Lyra sample and Epic's anti-cheat sample working together. Each works alone, so joining them is the real anti-cheat work.
 - Epic's anti-cheat sample gives only Windows build steps, and Edgegap servers run Linux. Test that first when you start anti-cheat.
-- Free Easy Anti-Cheat blocks common cheating methods, but Epic doesn't guarantee it will detect specific cheats. To get detections at all, the game also needs player reports, which comes after this plan.
+- Free Easy Anti-Cheat blocks common cheating methods, but Epic doesn't guarantee it will detect specific cheats. To get detections at all, the game also needs player reports, which come after this plan.
 - Edgegap's pricing page says the free tier has 1 app, and its docs say 2. This plan needs only 1.
 
 ## Sources
