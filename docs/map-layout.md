@@ -6,7 +6,7 @@ A small, mirrored map for week 3, sized for 3v3. Build it from plain boxes first
 
 Units: Unreal units (1 uu = 1 cm). The whole map fits in 6,000 x 4,200 uu (60 x 42 m). Team A and Team B halves are exact mirror images, so neither side has an advantage.
 
-**Version 2, December 29, 2026.** The first version let players shoot from one spawn to the other through mid, and see the full length of both outer lanes. This version adds cover to stop that. The lanes, rooms and spawns haven't moved.
+**Version 3, January 1, 2027.** Version 2 added cover so players can't shoot from one spawn to the other. This version raises the tall cover from 200 to 300 uu, so a jumping player can't see over it, and adds low crates at both sockets and at the north and south ends of the courtyard. The lanes, rooms and spawns haven't moved.
 
 ## Areas and sizes
 
@@ -14,18 +14,18 @@ Units: Unreal units (1 uu = 1 cm). The whole map fits in 6,000 x 4,200 uu (60 x 
 | --- | --- | --- |
 | Spawns | 800 x 1,400 each | Safe start; exits to all three lanes |
 | North lane | 500 wide, 5,200 long | Rifle duels up to 32 m, through a 300-wide gate on each side |
-| North room | 1,000 x 700 | Midpoint of the north lane, with one full-cover wall in the middle |
+| North room | 1,000 x 700 | Midpoint of the north lane, with one tall wall in the middle and two low crates by the socket |
 | Mid lane | 500 wide, 1,400 long each side | Fastest path to the center, one low crate each side |
-| Mid courtyard | 1,200 x 1,300 | Main fight; a full-cover screen on each side of the center |
+| Mid courtyard | 1,200 x 1,300 | Main fight; a tall screen on each side of the center and a low crate at the north and south ends |
 | Connectors | 300 wide | Let players rotate between north, mid and south through the courtyard |
-| South lane | 600 wide, 5,200 long | Close-range fights around two staggered pillars on each side |
+| South lane | 600 wide, 5,200 long | Close-range fights around two staggered pillars on each side, with a low crate by the socket |
 
 ## Heights
 
 | Piece | Height (uu) | Why |
 | --- | --- | --- |
 | Outer and lane walls, north gates | 400 | Players can't jump over |
-| Full cover | 200 | Hides a standing player (180 in Lyra) |
+| Tall cover | 300 | Hides a standing player (180 in Lyra), and stops a jump of up to 128 from seeing over it |
 | Low cover | 140 | Hides a crouching player (130 in Lyra). A standing player's eyes are at 170, so they can shoot over it |
 
 ## Exact positions
@@ -55,17 +55,21 @@ The floor is at 0, 0, -10 with scale 60, 42, 0.2. Every wall below has Z 200 and
 
 | Piece | X | Y | Z | Scale X | Scale Y | Scale Z | Team B copy |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mid_BlockNorth | -280 | -280 | 100 | 2 | 2 | 2 | X 280 |
-| Mid_BlockSouth | -280 | 280 | 100 | 2 | 2 | 2 | X 280 |
-| Mid_Screen | -280 | 0 | 100 | 2 | 3.6 | 2 | X 280 |
+| Mid_BlockNorth | -280 | -280 | 150 | 2 | 2 | 3 | X 280 |
+| Mid_BlockSouth | -280 | 280 | 150 | 2 | 2 | 3 | X 280 |
+| Mid_Screen | -280 | 0 | 150 | 2 | 3.6 | 3 | X 280 |
 | Mid_Crate | -1500 | 0 | 70 | 2 | 2 | 1.4 | X 1500 |
+| Mid_CrateNorth | 0 | -460 | 70 | 1.6 | 1 | 1.4 | none |
+| Mid_CrateSouth | 0 | 460 | 70 | 1.6 | 1 | 1.4 | none |
 | North_GateTop | -1450 | -1650 | 200 | 1 | 1 | 4 | X 1450 |
 | North_GateBottom | -1450 | -1250 | 200 | 1 | 1 | 4 | X 1450 |
-| North_Wall | 0 | -1450 | 100 | 4 | 3.4 | 2 | none |
-| South_Pillar | -1200 | 1375 | 100 | 2 | 3.5 | 2 | X 1200 |
-| South_Pillar2 | -600 | 1625 | 100 | 2 | 3.5 | 2 | X 600 |
+| North_Wall | 0 | -1450 | 150 | 4 | 3.4 | 3 | none |
+| North_SocketCrate | -400 | -1700 | 70 | 1 | 2 | 1.4 | X 400 |
+| South_Pillar | -1200 | 1375 | 150 | 2 | 3.5 | 3 | X 1200 |
+| South_Pillar2 | -600 | 1625 | 150 | 2 | 3.5 | 3 | X 600 |
+| South_Crate | 0 | 1550 | 70 | 3 | 1 | 1.4 | none |
 
-That makes 40 boxes in all.
+That makes 45 boxes in all. A player is 80 uu wide. The openings to the Cell, beside the courtyard crates, are 104 uu, and every other gap a player walks through is at least 150.
 
 ### Player starts
 
@@ -102,10 +106,11 @@ Both teams reach every area at the same time, because the map is mirrored. These
 
 If first contact happens before players are ready, stretch the mid lane. If rounds feel empty, shrink the outer lanes.
 
-Two limits to keep when you move cover:
+Three limits to keep when you move cover:
 
 - Don't open the north gates past 340 uu. The wall behind them is 340 deep, so a wider gate brings the full-length shot back.
 - Keep the two south pillars on each side overlapping by at least 100 uu.
+- Keep the courtyard crates between Y 460 and Y 500, north and south. At 560 they block the connectors.
 
 ## Building it in Lyra (week 3)
 

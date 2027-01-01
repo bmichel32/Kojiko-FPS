@@ -55,9 +55,9 @@ At the KR-1's run speed of 550 uu/s, the shortest runs around the cover look lik
 | Route | Distance | Time |
 | --- | --- | --- |
 | Spawn exit to the Cell | 2,350 uu | 4.3 s |
-| Cell to the south socket | 1,700 uu | 3.1 s |
+| Cell to the south socket | 1,850 uu | 3.4 s |
 | Cell to the north socket | 1,950 uu | 3.5 s |
-| One socket to the other, through mid | 3,650 uu | 6.7 s |
+| One socket to the other, through mid | 3,800 uu | 6.9 s |
 
 So a team at the wrong socket needs about 13 s to run over and pull the Cell. That leaves about 12 s of the charge to win the fight.
 
