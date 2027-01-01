@@ -1,14 +1,37 @@
 # Kojiko FPS: game design
 
-Version 1, December 29, 2026. Two teams of three fight over one power cell. Plug it into a socket and keep it charging for 25 seconds, or wipe out the other team, and you win the round. First to 7 rounds wins the match, which takes about 15 minutes.
+Version 2, January 1, 2027. Voltcourt is a bright daytime sport where two teams of three fight over one violet battery, the Volt. Plug it into a post and keep it charging for 25 seconds, or wipe out the other team, and you win the round. First to 7 rounds wins the match, which takes about 15 minutes.
 
-Every number here is a starting point to playtest. The KR-1 numbers come from [gun-stats.md](gun-stats.md), and the distances come from [map-layout.md](map-layout.md). "The Cell" is a working name.
+Every number here is a starting point to playtest. The KR-1 numbers come from [gun-stats.md](gun-stats.md), except its spread while moving, which is now 5 degrees. The distances come from [map-layout.md](map-layout.md).
+
+Voltcourt is the game's name for now. Kojiko FPS is still the name of the project and the repo.
+
+## The world and the teams
+
+The city turned its old power station into a court. Two districts send three players each, and the winning district gets free power for the season. The matches are broadcast, so everything is painted clean and bright.
+
+| Name | What it is | How you know it |
+| --- | --- | --- |
+| **Highline** | The team from the hill. They've had free power for years and don't want to lose it | Orange (#F05A00), pointed shoulders, a crest on the helmet and an arrow on the back |
+| **Low Tide** | The team from the harbor. They want their first season of free power | Navy (#12307E), a round helmet, ball shoulders and a ring on the back |
+| **The Volt** | The battery both teams fight over | Violet (#8844FF) |
+| **The posts** | Where you plug in the Volt. North Post and South Post on the three-lane map | Tall enough to see over every wall. A post turns the color of the team that plugged in |
+
+Keep the team colors and the Volt's violet off the walls and floors. If something is orange, it's a Highline player or something they hold.
+
+## Modes and goals
+
+- **3v3 first:** the game starts as 3v3, and every number in this doc is for 3v3.
+- **5v5 later:** a second mode, once 3v3 is fun with real testers. It isn't work for the first three months, apart from keeping the team size as one number you can change. The deck map is the one to try first, because it has a third more floor. Nobody has tested it with ten players, and prices, round time and cover would need testing again.
+- **Picking sides:** friends choose their own sides in private games, and the game evens the sides in online matchmaking. This is a starting point and open to change.
+- **The end goal:** release Voltcourt on Steam.
+- **Further out:** the Voltcourt Summer Open, a yearly competition. Its plan is in a separate doc.
 
 ## Core loop
 
 1. **Buy:** spend your cash, or save it for a stronger round later.
-2. **Take ground:** get to the lanes and angles you want before the Cell unlocks.
-3. **Fight for the Cell:** take it from mid, choose a socket and defend it, or stop the other team from doing that.
+2. **Take ground:** get to the lanes and angles you want before the Volt unlocks.
+3. **Fight for the Volt:** take it from mid, choose a post and defend it, or stop the other team from doing that.
 4. **Get paid:** winning, losing and kills all pay, and what you earn decides your next buy.
 
 The tension is the same in every round: careful aim beats spraying, and a bad buy now costs you a good one later.
@@ -17,7 +40,7 @@ The tension is the same in every round: careful aim beats spraying, and a bad bu
 
 | Rule | Value | Why |
 | --- | --- | --- |
-| Team size | 3v3 | Fits the 60 x 42 m map, and a test needs only six people. 1v1 and 2v2 work for early tests |
+| Team size | 3v3 | Fits the 60 x 42 m map, and a test needs only six people. 1v1 and 2v2 work for early tests. A 5v5 mode comes later |
 | Win the match | First to 7 rounds | A clear target, about 15 minutes away |
 | Regular rounds | 12 at most, in two halves of 6 | Whoever leads after round 12 wins, even with fewer than 7 |
 | Halftime | Swap spawns; cash, guns, vests and loss streaks reset | Both teams get a fresh start and a second pistol round |
@@ -33,48 +56,49 @@ The tension is the same in every round: careful aim beats spraying, and a bad bu
 | Phase | Length | What happens |
 | --- | --- | --- |
 | Buy | 20 s | Players are locked in spawn with the buy menu open. Health and ammo refill |
-| Live | 90 s | The barriers drop. The Cell unlocks 10 s in |
-| Charging | 25 s | Replaces the live clock once the Cell is plugged in |
+| Live | 90 s | The barriers drop. The Volt unlocks 10 s in |
+| Charging | 25 s | Replaces the live clock once the Volt is plugged in |
 | Round end | 5 s | Shows the result and pays out cash |
 
-### The Cell and the sockets
+### The Volt and the posts
 
-![Where the Cell and the two sockets go on the map](objective-layout.svg)
+![Where the Volt and the two posts go on the map](objective-layout.svg)
 
-- **The Cell** starts in the center of the mid courtyard. Either team can take it, so there are no fixed attackers and defenders. That suits a mirrored map.
-- **The north socket** is on the back wall of the north room, behind the middle wall. Holding it means long rifle fights.
-- **The south socket** is on the outer wall of the south lane, between the pillars. Holding it means close fights.
-- **Plugging in** takes 3 s of holding the use key next to a socket. The Cell is then stuck there for the round.
+- **The Volt** starts in the center of the mid courtyard. Either team can take it, so there are no fixed attackers and defenders. That suits a mirrored map.
+- **North Post** is on the back wall of the north room, behind the middle wall. Holding it means long rifle fights.
+- **South Post** is on the outer wall of the south lane, between the pillars. Holding it means close fights.
+- **Plugging in** takes 3 s of holding the use key next to a post. The Volt is then stuck there for the round.
 - **Pulling it out** takes 6 s, and only the other team can do it.
 - Moving away or letting go of the key cancels either action, and no progress is saved.
-- The carrier can shoot and run normally. If the carrier dies, the Cell drops where they fell, and either team can pick it up.
-- Both teams hear the Cell unlock and hear it get plugged in. Pulling makes a sound that carries 20 m.
+- The carrier can shoot and run normally. If the carrier dies, the Volt drops where they fell, and either team can pick it up.
+- Both teams hear the Volt unlock and hear it get plugged in. Pulling makes a sound that carries 20 m.
+- **On the deck map,** the posts are West Post and East Post. The one near your spawn is your Home Post, and the other is your Away Post.
 
 At the KR-1's run speed of 550 uu/s, the shortest runs around the cover look like this:
 
 | Route | Distance | Time |
 | --- | --- | --- |
-| Spawn exit to the Cell | 2,350 uu | 4.3 s |
-| Cell to the south socket | 1,850 uu | 3.4 s |
-| Cell to the north socket | 1,950 uu | 3.5 s |
-| One socket to the other, through mid | 3,800 uu | 6.9 s |
+| Spawn exit to the Volt | 2,350 uu | 4.3 s |
+| Volt to South Post | 1,850 uu | 3.4 s |
+| Volt to North Post | 1,950 uu | 3.5 s |
+| One post to the other, through mid | 3,800 uu | 6.9 s |
 
-So a team at the wrong socket needs about 13 s to run over and pull the Cell. That leaves about 12 s of the charge to win the fight.
+So a team at the wrong post needs about 13 s to run over and pull the Volt. That leaves about 12 s of the charge to win the fight.
 
 ## How a round is won
 
 Check these in order on the server. The first one that is true ends the round.
 
 1. **The charge finishes:** the team that plugged in wins, even if they are all dead.
-2. **The Cell is pulled out:** the team that pulled it wins.
-3. **The other team is wiped out:** the surviving team wins. The exception is when the dead team's Cell is still charging: the survivors must pull it in time.
-4. **The live clock hits zero with no Cell charging:** the team with more players alive wins. If that is even, nobody scores.
+2. **The Volt is pulled out:** the team that pulled it wins.
+3. **The other team is wiped out:** the surviving team wins. The exception is when the dead team's Volt is still charging: the survivors must pull it in time.
+4. **The live clock hits zero with no Volt charging:** the team with more players alive wins. If that is even, nobody scores.
 
-If the last players on both teams die at the same moment, nobody scores, unless the Cell is charging. Then the team that plugged it in wins.
+If the last players on both teams die at the same moment, nobody scores, unless the Volt is charging. Then the team that plugged it in wins.
 
 A plug-in has to finish before the live clock runs out. A no-score round still counts toward the 12 rounds.
 
-Rule 4 is there to stop stalling. The team that is behind on players has to go for the Cell, and an even count pays both teams the smallest amount.
+Rule 4 is there to stop stalling. The team that is behind on players has to go for the Volt, and an even count pays both teams the smallest amount.
 
 ## Buy economy
 
@@ -100,7 +124,7 @@ Cash is tracked per player, in steps of 10. You can only buy in the buy phase, a
 | Lose a round: 1st, 2nd, then 3rd or more in a row | 150, 190, 230 |
 | No-score round | 150 to both teams, and loss streaks stay as they are |
 | Kill with the KP-1, KS-1 or KR-1 | 30, 40 or 20 |
-| Plug in the Cell | 20 to each player on the team, win or lose |
+| Plug in the Volt | 20 to each player on the team, win or lose |
 | Most you can hold | 750 |
 
 - Winning a round resets your loss streak.
@@ -143,7 +167,7 @@ Each gun has one job, and each has a weakness the others can use. Health is 100.
 | Lowest damage | 70% from 3,500 uu | 60% from 3,000 uu | 80% from 5,000 uu |
 | First shot, standing still | Perfect | 0.5 degrees | Perfect |
 | Spread per shot / maximum | 0.4 / 2.5 degrees | 0.15 / 2.5 degrees | 0.3 / 3.0 degrees |
-| Spread while moving | 1.8 degrees | 1.2 degrees | 2.5 degrees |
+| Spread while moving | 1.8 degrees | 1.2 degrees | 5.0 degrees |
 | Spread recovery | 0.30 s | 0.30 s | 0.35 s |
 | Vertical recoil per shot | 0.5 degrees | 0.25 degrees | 0.4 degrees, shots 1 to 6 |
 | Run speed | 600 uu/s | 580 uu/s | 550 uu/s |
@@ -172,7 +196,7 @@ The time is from the first shot to the last, if every shot hits.
 [Month one](month-one-plan.pdf) stays as planned: one gun, two players and no economy. After that, each step below is playable before you start the next.
 
 1. **Round loop:** buy, live and end phases, no respawns, and a win by wiping out the other team. Lyra's game phase system (`ULyraGamePhaseSubsystem`) is made for this. Copy the Elimination experience and take the auto-respawn ability, `GA_AutoRespawn`, out of its ability set.
-2. **The Cell:** pick up, plug in, pull out and the four win checks. Lyra's Control mode is the closest sample to study.
+2. **The Volt:** pick up, plug in, pull out and the four win checks. Lyra's Control mode is the closest sample to study. Asset names that already say Cell or Socket, like `B_Kojiko_Cell`, stay as they are.
 3. **Cash and the buy menu:** the server holds each player's cash and checks every purchase.
 4. **KP-1, KS-1 and the vest:** duplicate Lyra weapons the same way as the KR-1.
 5. **Halves and overtime.**
@@ -185,20 +209,20 @@ The Lyra names come from [Epic's Tour of Lyra](https://dev.epicgames.com/documen
 
 | Check | Healthy | If it's off |
 | --- | --- | --- |
-| Average live phase | 45 to 70 s | Move the Cell unlock time first |
-| No-score rounds | Fewer than 1 in 10 | Unlock the Cell sooner |
-| Rounds that end at the Cell | 30% to 60% | Change the 25 s charge |
+| Average live phase | 45 to 70 s | Move the Volt unlock time first |
+| No-score rounds | Fewer than 1 in 10 | Unlock the Volt sooner |
+| Rounds that end at the Volt | 30% to 60% | Change the 25 s charge |
 | Round 1 winner also wins the half | Less than 70% | Raise the first loss payout |
 | Rounds won by a team on budget buys | 25% to 35% | Change the KS-1 price or its kill reward |
-| Which socket gets used | Neither above 65% | Move cover near the busy one |
+| Which post gets used | Neither above 65% | Move cover near the busy one |
 
 ## Left out of version 1
 
-Grenades, character abilities, a sniper rifle, more maps and ranked play all wait until this loop is fun. The first thing to try adding is one smoke grenade for 30 cash.
+Grenades, character abilities, a sniper rifle, 5v5, more maps and ranked play all wait until this loop is fun. The first thing to try adding is one smoke grenade for 30 cash.
 
 ## Choices to confirm
 
-**Settled:** matches are 3v3, confirmed December 29, 2026.
+**Settled:** the game starts as 3v3, with a 5v5 mode later. It's called Voltcourt for now, and the end goal is Steam.
 
-- [ ] **Is the neutral Cell right,** or do you want set attackers and defenders? That would need a map that isn't mirrored.
-- [ ] **What is the Cell called in your world?**
+- [ ] **Is the neutral Volt right,** or do you want set attackers and defenders? That would need a map that isn't mirrored.
+- [ ] **Who picks the sides?** This doc lets friends choose in private games and has the game even the sides online.
