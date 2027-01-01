@@ -2,7 +2,7 @@
 
 Version 2, January 1, 2027. Voltcourt is a bright daytime sport where two teams of three fight over one violet battery, the Volt. Plug it into a post and keep it charging for 25 seconds, or wipe out the other team, and you win the round. First to 7 rounds wins the match, which takes about 15 minutes.
 
-Every number here is a starting point to playtest. The KR-1 numbers come from [gun-stats.md](gun-stats.md), except its spread while moving, which is now 5 degrees. The distances come from [map-layout.md](map-layout.md).
+Every number here is a starting point to playtest. The KR-1 numbers match [gun-stats.md](gun-stats.md), the recoil patterns are in [spray-patterns.csv](spray-patterns.csv), and the distances come from [map-layout.md](map-layout.md).
 
 Voltcourt is the game's name for now. Kojiko FPS is still the name of the project and the repo.
 
@@ -165,14 +165,17 @@ Each gun has one job, and each has a weakness the others can use. Health is 100.
 | Equip time | 0.45 s | 0.60 s | 0.75 s |
 | Full damage up to | 1,500 uu | 1,200 uu | 2,500 uu |
 | Lowest damage | 70% from 3,500 uu | 60% from 3,000 uu | 80% from 5,000 uu |
-| First shot, standing still | Perfect | 0.5 degrees | Perfect |
-| Spread per shot / maximum | 0.4 / 2.5 degrees | 0.15 / 2.5 degrees | 0.3 / 3.0 degrees |
-| Spread while moving | 1.8 degrees | 1.2 degrees | 5.0 degrees |
-| Spread recovery | 0.30 s | 0.30 s | 0.35 s |
-| Vertical recoil per shot | 0.5 degrees | 0.25 degrees | 0.4 degrees, shots 1 to 6 |
+| First shots, standing still | Perfect for 2 | 0.5 degrees for 4 | Perfect for 3 |
+| Spread after that | 0.8 degrees on shot 3, then 0.4 more each shot, up to 2.5 | About 0.2 degrees more each shot, up to 2.5 | 0.9 degrees on shot 4, then 0.3 more each shot, up to 3.0 |
+| Spread while moving | 1.8 degrees, up to 10 in a long spray | 1.2 degrees, up to 6 in a long spray | 5.0 degrees, up to 20 in a long spray |
+| Accurate below | 180 uu/s | 220 uu/s | 140 uu/s |
+| Spread recovery | 0.30 s after a tap, 0.8 s after a full magazine | 0.30 s after a tap, 1.2 s after a full magazine | 0.35 s after a short burst, 1.1 s after a full magazine |
+| Recoil pattern | Staircase: 0.5 degrees up on average, 0.45 left on every third shot | Switchback: 0.25 degrees up for 4 shots, easing to 0.08, up to 1.24 each side | Crook: 2.4 degrees up by shot 7, up to 1.42 right |
 | Run speed | 600 uu/s | 580 uu/s | 550 uu/s |
 
-One Unreal unit (uu) is 1 cm. Damage drops evenly between the two distances. Crouching cuts spread by 25%, and walking (300 uu/s) and crouching (200 uu/s) are the same speed for all three.
+One Unreal unit (uu) is 1 cm. Damage drops evenly between the two distances. Crouching cuts spread by 25%, and walking (300 uu/s) and crouching (200 uu/s) are the same speed for all three. Spread is the full width of the cone, so 3.0 degrees lands up to 1.5 degrees off your aim. "Accurate below" is how slow you have to be moving to count as standing still.
+
+The KS-1's 750 rpm is the target. Lyra can only fire on a whole frame, so it will run at 720 at 60 frames a second until the fire-rate fix in month three.
 
 ### Shots to kill
 

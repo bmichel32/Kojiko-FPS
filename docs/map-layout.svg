@@ -26,8 +26,8 @@
       <rect x="285" y="275" width="30" height="55"/>
     </g>
     <!-- spawn tint -->
-    <rect x="20" y="140" width="80" height="140" fill="#4c8bf5" fill-opacity="0.25"/>
-    <rect x="500" y="140" width="80" height="140" fill="#f5634c" fill-opacity="0.25"/>
+    <rect x="20" y="140" width="80" height="140" fill="#F05A00" fill-opacity="0.25"/>
+    <rect x="500" y="140" width="80" height="140" fill="#12307E" fill-opacity="0.25"/>
     <!-- north gates (400 uu tall, same as the walls) -->
     <g fill="#3b4048">
       <rect x="150" y="40" width="10" height="10"/>
@@ -72,9 +72,9 @@
     </g>
     <!-- labels -->
     <g font-size="13" fill="#212529" text-anchor="middle">
-      <text x="68" y="205" font-weight="600">Team A</text>
+      <text x="68" y="205" font-weight="600">Highline</text>
       <text x="68" y="222">spawn</text>
-      <text x="532" y="205" font-weight="600">Team B</text>
+      <text x="532" y="205" font-weight="600">Low Tide</text>
       <text x="532" y="222">spawn</text>
       <text x="300" y="157" font-size="12" font-weight="600">Mid courtyard</text>
       <text x="205" y="70" font-size="12">North lane</text>

@@ -1,8 +1,10 @@
 # Kojiko FPS: month-two plan
 
-Weeks 5 to 8 take the game from a listen server to a dedicated server on Edgegap, then add real rounds: buy time, a live round, a winner and a score. The game stays 3v3. Easy Anti-Cheat follows in month three, before anyone you don't know plays. Month two should cost $0 if you stay on Edgegap's free tier.
+Weeks 5 to 8 take the game from a listen server to a dedicated server on Edgegap, then add real rounds: buy time, a live round, a winner and a score. The game stays 3v3 for now, and a 5v5 mode comes later. Easy Anti-Cheat follows in month three, before anyone you don't know plays. Month two should cost $0 if you stay on Edgegap's free tier.
 
 Checked against Edgegap's and Epic's own docs on December 28 and 29, 2026. Plan on 10 to 15 hours a week, and keep 2 or 3 of them for fixing whatever felt worst in the week 4 playtest.
+
+The end goal is to release the game, called Voltcourt for now, on Steam. Nothing in this plan depends on that yet.
 
 ## Before week 5
 
@@ -10,7 +12,7 @@ Checked against Edgegap's and Epic's own docs on December 28 and 29, 2026. Plan 
 - [ ] Make the Kojiko-FPS repo private before Lyra's files or any keys go in. It's public today, and it isn't confirmed that Epic's license allows posting Lyra publicly.
 - [ ] Check your engine version. Edgegap's Lyra sample is built for Unreal 5.8 and tested on 5.8.4. On another version, the engine image has to match yours, and you'd be adapting the sample.
 - [ ] Free up about 200 GB on an SSD. Epic's engine image alone is about 80 GB; the rest is an estimate for your project and builds.
-- [ ] Install Visual Studio with Unreal's C++ tools. Week 6 adds a C++ plugin, and month three needs more C++.
+- [ ] Check that Visual Studio is in place with Unreal's C++ tools. Packaging in week 4 already needs it, week 6 adds a C++ plugin, and month three needs more C++.
 
 ## Week 5: a dedicated server on your own PC
 
@@ -44,7 +46,7 @@ Skip the matchmaker this month. The free one runs for only 3 hours, and friends 
 
 This is pieces 1 to 3 of the round system build plan, all in Blueprints. That plan has the full steps; this is the checklist. Test each piece with two players before you start the next.
 
-- [ ] **Piece 1, your own mode:** copy your week 3 experience as `B_Kojiko_Rounds`, take out auto-respawn, and add your round manager.
+- [ ] **Piece 1, your own mode:** copy your week 3 experience as `B_Kojiko_Rounds`, take out auto-respawn, and add your round manager. Point the map's menu tile at it too, or the menu keeps loading the old mode.
 - [ ] **Piece 2, the clock:** the server runs Buy for 20 seconds, Live for 90 and Round End for 5. Barriers hold players in spawn during Buy.
 - [ ] **Piece 3, a fresh start:** every round, everyone gets a new character at full health on their own side, survivors included.
 
@@ -60,14 +62,19 @@ This is pieces 1 to 3 of the round system build plan, all in Blueprints. That pl
 
 **Done when:** six friends finish a 3v3 match to 7 on an Edgegap server, and every screen shows the same score.
 
-## Month three: the Cell, then Easy Anti-Cheat
+## Month three: the Volt, then Easy Anti-Cheat
 
 Do these in order. Tests with friends don't need anti-cheat, but it has to be on before anyone you don't know plays.
 
 ### First: pieces 6 and 7 of the round system
 
 - [ ] **Piece 6, spawn and damage rules:** keep late joiners out until the next round, and set friendly fire to half damage. This is the first piece that needs C++.
-- [ ] **Piece 7, the Cell:** pick it up, plug it in and pull it out, with the server checking every step.
+- [ ] **Piece 7, the Volt:** pick it up, plug it into a post and pull it out, with the server checking every step. In Unreal its files are still called `B_Kojiko_Cell` and `B_Kojiko_Socket`.
+
+### Next: two fixes the rifle guide left for later
+
+- [ ] Make the fire rate the same at every frame rate. This also brings the KS-1 up to its 750 rounds a minute.
+- [ ] Have the server refuse shots that arrive faster than the gun can fire.
 
 ### Easy Anti-Cheat, part 1: Epic's sample, then your game
 

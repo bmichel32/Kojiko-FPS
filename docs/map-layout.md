@@ -4,9 +4,11 @@ A small, mirrored map for week 3, sized for 3v3. Build it from plain boxes first
 
 ![Top-down map layout](map-layout.svg)
 
-Units: Unreal units (1 uu = 1 cm). The whole map fits in 6,000 x 4,200 uu (60 x 42 m). Team A and Team B halves are exact mirror images, so neither side has an advantage.
+Units: Unreal units (1 uu = 1 cm). The whole map fits in 6,000 x 4,200 uu (60 x 42 m). The two halves are exact mirror images, so neither side has an advantage.
 
-**Version 3, January 1, 2027.** Version 2 added cover so players can't shoot from one spawn to the other. This version raises the tall cover from 200 to 300 uu, so a jumping player can't see over it, and adds low crates at both sockets and at the north and south ends of the courtyard. The lanes, rooms and spawns haven't moved.
+The names are the ones from [game-design.md](game-design.md): Highline starts on the west side, Low Tide starts on the east side, the Volt sits in the middle, and the two places to plug it in are North Post and South Post. The teams swap sides at halftime.
+
+**Version 3, January 1, 2027.** Version 2 added cover so players can't shoot from one spawn to the other. This version raises the tall cover from 200 to 300 uu, so a jumping player can't see over it, and adds low crates at both posts and at the north and south ends of the courtyard. The lanes, rooms and spawns haven't moved.
 
 ## Areas and sizes
 
@@ -14,11 +16,11 @@ Units: Unreal units (1 uu = 1 cm). The whole map fits in 6,000 x 4,200 uu (60 x 
 | --- | --- | --- |
 | Spawns | 800 x 1,400 each | Safe start; exits to all three lanes |
 | North lane | 500 wide, 5,200 long | Rifle duels up to 32 m, through a 300-wide gate on each side |
-| North room | 1,000 x 700 | Midpoint of the north lane, with one tall wall in the middle and two low crates by the socket |
+| North room | 1,000 x 700 | Midpoint of the north lane, with one tall wall in the middle and two low crates by North Post |
 | Mid lane | 500 wide, 1,400 long each side | Fastest path to the center, one low crate each side |
 | Mid courtyard | 1,200 x 1,300 | Main fight; a tall screen on each side of the center and a low crate at the north and south ends |
 | Connectors | 300 wide | Let players rotate between north, mid and south through the courtyard |
-| South lane | 600 wide, 5,200 long | Close-range fights around two staggered pillars on each side, with a low crate by the socket |
+| South lane | 600 wide, 5,200 long | Close-range fights around two staggered pillars on each side, with a low crate by South Post |
 
 ## Heights
 
@@ -30,13 +32,13 @@ Units: Unreal units (1 uu = 1 cm). The whole map fits in 6,000 x 4,200 uu (60 x 
 
 ## Exact positions
 
-The center of the map is X 0, Y 0. Team A is on the minus X side, north is minus Y, and the floor's top is at Z 0. Scale is for Unreal's basic cube, which is 100 uu on each side. For Team B's copy, change only X to the value in the last column.
+The center of the map is X 0, Y 0. Highline starts on the minus X side, north is minus Y, and the floor's top is at Z 0. Scale is for Unreal's basic cube, which is 100 uu on each side. For Low Tide's copy, change only X to the value in the last column.
 
 ### Floor and walls
 
 The floor is at 0, 0, -10 with scale 60, 42, 0.2. Every wall below has Z 200 and scale Z 4.
 
-| Piece | X | Y | Scale X | Scale Y | Team B copy |
+| Piece | X | Y | Scale X | Scale Y | Low Tide copy |
 | --- | --- | --- | --- | --- | --- |
 | Wall_North | 0 | -1950 | 60 | 3 | none |
 | Wall_South | 0 | 1950 | 60 | 3 | none |
@@ -53,7 +55,7 @@ The floor is at 0, 0, -10 with scale 60, 42, 0.2. Every wall below has Z 200 and
 
 ### Cover
 
-| Piece | X | Y | Z | Scale X | Scale Y | Scale Z | Team B copy |
+| Piece | X | Y | Z | Scale X | Scale Y | Scale Z | Low Tide copy |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Mid_BlockNorth | -280 | -280 | 150 | 2 | 2 | 3 | X 280 |
 | Mid_BlockSouth | -280 | 280 | 150 | 2 | 2 | 3 | X 280 |
@@ -69,13 +71,15 @@ The floor is at 0, 0, -10 with scale 60, 42, 0.2. Every wall below has Z 200 and
 | South_Pillar2 | -600 | 1625 | 150 | 2 | 3.5 | 3 | X 600 |
 | South_Crate | 0 | 1550 | 70 | 3 | 1 | 1.4 | none |
 
-That makes 45 boxes in all. A player is 80 uu wide. The openings to the Cell, beside the courtyard crates, are 104 uu, and every other gap a player walks through is at least 150.
+That makes 45 boxes in all. `North_SocketCrate` keeps the name it had before the posts were named, so it matches the build script.
+
+A player is 80 uu wide. The openings to the Volt, beside the courtyard crates, are 104 uu, and every other gap a player walks through is at least 150.
 
 ### Player starts
 
-Four Lyra Player Starts for each team, at Z 100. Team A faces yaw 0 and Team B faces yaw 180.
+Four Lyra Player Starts for each team, at Z 100. Highline faces yaw 0 and Low Tide faces yaw 180.
 
-| Start | X | Y | Team B copy |
+| Start | X | Y | Low Tide copy |
 | --- | --- | --- | --- |
 | 1 | -2700 | -400 | X 2700 |
 | 2 | -2700 | -130 | X 2700 |
@@ -92,7 +96,9 @@ At the rifle run speed of 550 uu/s from the gun sheet, along the shortest path a
 | Courtyard entrance | 1,400 uu | 2.6 s |
 | First south pillar | 1,550 uu | 2.8 s |
 | North room | 2,300 uu | 4.2 s |
-| Center of the courtyard | 2,350 uu | 4.3 s |
+| The Volt, in the center of the courtyard | 2,350 uu | 4.3 s |
+| North Post | 2,850 uu | 5.2 s |
+| South Post | 2,950 uu | 5.4 s |
 
 If both teams run straight at each other, the earliest they can see each other is:
 

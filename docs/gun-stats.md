@@ -30,14 +30,17 @@ Units: Unreal units (1 uu = 1 cm). Health is 100 with no armor in month one.
 
 | Stat | Value | Why |
 | --- | --- | --- |
-| First shot, standing still | Perfectly accurate | Tactical shooters reward stopping before shooting |
-| Spread added per shot | +0.3 degrees | Spraying gets worse quickly |
-| Maximum spread | 3.0 degrees | |
-| Spread recovery | Back to perfect after 0.35 s without firing | Encourages short bursts |
-| Spread while moving | 2.5 degrees | Running and gunning is weak |
+| First 3 shots, standing still | Perfectly accurate | Tactical shooters reward stopping before shooting |
+| Spread added per shot | None for shots 1 to 3, 0.9 degrees on shot 4, then 0.3 more each shot | Short bursts stay tight, and spraying gets worse quickly |
+| Maximum spread, standing | 3.0 degrees | The full width of the cone, so a shot lands up to 1.5 degrees off your aim |
+| Spread recovery | 0.35 s after a short burst, 1.1 s after a full magazine | Encourages short bursts |
+| Spread while moving | 5.0 degrees, up to 20 in a long spray | Running and gunning is weak |
+| Accurate below | 140 uu/s | You have to nearly stop to shoot straight |
 | Crouch bonus | 25% less spread | |
-| Vertical recoil | 0.4 degrees up per shot for shots 1 to 6 | A pattern players can learn to pull down |
-| Horizontal recoil | Drifts up to 0.3 degrees left or right after shot 6 | Long sprays wander |
+| Vertical recoil | 0.30, 0.36, 0.42, 0.46, 0.46, 0.40 degrees for shots 1 to 6 (2.4 in total) | A pattern players can learn to pull down |
+| Horizontal recoil | Fixed pattern after shot 6, up to 0.30 a shot and 1.42 in total, always on the right side of your aim | The same every time, so a player can learn the whole spray |
+
+Every shot of the pattern, called the Crook, is in `spray-patterns.csv`, along with the KS-1's and the KP-1's.
 
 ## Movement while holding the rifle
 
@@ -51,6 +54,7 @@ Units: Unreal units (1 uu = 1 cm). Health is 100 with no armor in month one.
 
 - Duplicate the rifle first, so Lyra's original stays as a reference. Its weapon instance is `B_WeaponInstance_Rifle` and its fire ability is `GA_Weapon_Fire_Rifle_Auto`, both in the ShooterCore plugin's content.
 - Spread and accuracy live on the ranged weapon instance (Lyra drives spread with a "heat" value that rises per shot and cools down).
+- Lyra's guns have no recoil of their own. You add it in the fire ability, which reads one row of the pattern per shot.
 - Damage is set in a Gameplay Effect for each weapon. The pistol's is `GE_Damage_Pistol`; find the rifle's matching one and duplicate it.
 - Fire rate is set on the fire ability or weapon instance; open the duplicated assets and search their Details panel for "rate" or "delay".
 
@@ -60,7 +64,7 @@ Asset names come from the community guide at https://x157.github.io/UE5/LyraStar
 
 1. Two players in the editor (Play As Listen Server).
 2. Check 4 body shots kill and 1 headshot kills, on both the host and the client.
-3. Fire a full magazine at a wall from 1,000 uu and look at the spray pattern. It should climb, then wander.
+3. Fire a full magazine at a wall from 1,000 uu and look at the spray pattern. It should climb for six shots, curl right and drop, then drift back to the line it climbed.
 4. Turn on network emulation and repeat. Hits should still only count when the server agrees.
 
-Tuning values are also in `gun-stats.csv` if you'd rather keep them in a spreadsheet.
+Tuning values are also in `gun-stats.csv` if you'd rather keep them in a spreadsheet. The other two guns' numbers are in `game-design.md`.

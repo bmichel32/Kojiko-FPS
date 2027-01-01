@@ -11,14 +11,15 @@ reserve_ammo,75,rounds,
 reload_tactical,2.3,s,rounds left in mag
 reload_empty,2.6,s,
 equip_time,0.75,s,
-first_shot_spread,0,degrees,standing still
-spread_per_shot,0.3,degrees,
-max_spread,3.0,degrees,
-spread_recovery,0.35,s,time to return to perfect accuracy
-moving_spread,2.5,degrees,
+first_shot_spread,0,degrees,standing still; shots 1 to 3
+spread_per_shot,0.3,degrees,after shot 4; shot 4 is 0.9
+max_spread,3.0,degrees,standing; full width of the cone
+spread_recovery,0.35,s,after a short burst; 1.1 after a full magazine
+moving_spread,5.0,degrees,up to 20 in a long spray
+accurate_below_speed,140,uu/s,slower than this counts as standing still
 crouch_spread_reduction,25,percent,
-vertical_recoil_per_shot,0.4,degrees,shots 1 to 6
-horizontal_recoil_max,0.3,degrees,after shot 6
+vertical_recoil_per_shot,0.4,degrees,average for shots 1 to 6; see spray-patterns.csv
+horizontal_recoil_max,0.3,degrees,per shot after shot 6; see spray-patterns.csv
 run_speed,550,uu/s,
 walk_speed,300,uu/s,
 crouch_speed,200,uu/s,
